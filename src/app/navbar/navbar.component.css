@@ -1,0 +1,21 @@
+.navbar {
+  background-color: #333;
+  padding: 10px;
+}
+
+.navbar button {
+  background-color: transparent;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.navbar button.active {
+  background-color: #555;
+}
+
+.navbar button:hover {
+  background-color: #444;
+}

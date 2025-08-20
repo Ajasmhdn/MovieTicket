@@ -1,0 +1,25 @@
+// This file contains the AddScreenComponent class, which handles the form for adding a new screen.
+
+import { Component } from '@angular/core';
+import { FormBuilder, Validators } from '@angular/forms';
+import { AdminDataService } from '../../services/admin-data.service';
+
+@Component({
+  selector: 'app-add-screen',
+  templateUrl: './add-screen.component.html'
+})
+export class AddScreenComponent {
+  screenForm = this.fb.group({
+    number: ['', Validators.required],
+    // other validators can be added here
+  });
+
+  constructor(private fb: FormBuilder, private adminService: AdminDataService) {}
+
+  onSubmit() {
+    if (this.screenForm.valid) {
+      this.adminService.addScreen(this.screenForm.value);
+      this.screenForm.reset();
+    }
+  }
+}

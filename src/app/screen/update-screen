@@ -1,0 +1,27 @@
+// update-screen.component.ts
+import { Component } from '@angular/core';
+import { FormBuilder, Validators } from '@angular/forms';
+import { AdminDataService } from '../../services/admin-data.service';
+import { Screen } from '../../services/models';
+
+@Component({
+  selector: 'app-update-screen',
+  templateUrl: './update-screen.component.html'
+})
+export class UpdateScreenComponent {
+  screenForm = this.fb.group({
+    id: ['', Validators.required],
+    number: ['', Validators.required],
+    // other fields as necessary
+  });
+
+  constructor(private fb: FormBuilder, private adminService: AdminDataService) {}
+
+  onSubmit() {
+    if (this.screenForm.valid) {
+      const updatedScreen: Screen = this.screenForm.value;
+      this.adminService.updateScreen(updatedScreen); // Assuming updateScreen method exists in the service
+      this.screenForm.reset();
+    }
+  }
+}

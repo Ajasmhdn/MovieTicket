@@ -1,0 +1,23 @@
+.admin-delete-movie {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.admin-delete-movie h2 {
+  margin-bottom: 20px;
+}
+
+.admin-delete-movie button {
+  background-color: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.admin-delete-movie button:hover {
+  background-color: #ff1a1a;
+}

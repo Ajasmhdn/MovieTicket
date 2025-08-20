@@ -1,0 +1,27 @@
+// update-theater.component.ts
+import { Component } from '@angular/core';
+import { FormBuilder, Validators } from '@angular/forms';
+import { AdminDataService } from '../../services/admin-data.service';
+import { Theater } from '../../services/models';
+
+@Component({
+  selector: 'app-update-theater',
+  templateUrl: './update-theater.component.html'
+})
+export class UpdateTheaterComponent {
+  theaterForm = this.fb.group({
+    id: ['', Validators.required],
+    name: ['', Validators.required],
+    // other fields as necessary
+  });
+
+  constructor(private fb: FormBuilder, private adminService: AdminDataService) {}
+
+  onSubmit() {
+    if (this.theaterForm.valid) {
+      const updatedTheater: Theater = this.theaterForm.value;
+      this.adminService.updateTheater(updatedTheater);
+      this.theaterForm.reset();
+    }
+  }
+}

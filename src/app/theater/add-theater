@@ -1,0 +1,25 @@
+Here are the contents for the file: /movie-booking-admin/src/app/theater/add-theater/add-theater.component.ts
+
+import { Component } from '@angular/core';
+import { FormBuilder, Validators } from '@angular/forms';
+import { AdminDataService } from '../../services/admin-data.service';
+
+@Component({
+  selector: 'app-add-theater',
+  templateUrl: './add-theater.component.html'
+})
+export class AddTheaterComponent {
+  theaterForm = this.fb.group({
+    name: ['', Validators.required],
+    // Add other fields as necessary
+  });
+
+  constructor(private fb: FormBuilder, private adminService: AdminDataService) {}
+
+  onSubmit() {
+    if (this.theaterForm.valid) {
+      this.adminService.addTheater(this.theaterForm.value);
+      this.theaterForm.reset();
+    }
+  }
+}

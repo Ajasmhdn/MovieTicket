@@ -1,0 +1,7 @@
+<nav class="navbar">
+  <button *ngFor="let item of entities"
+          (click)="selectEntity(item)"
+          [class.active]="item === selectedEntity">
+    {{ item }}
+  </button>
+</nav>

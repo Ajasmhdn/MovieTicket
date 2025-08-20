@@ -1,0 +1,15 @@
+// view-screen.component.ts
+import { Component } from '@angular/core';
+import { AdminDataService } from '../../services/admin-data.service';
+import { Screen } from '../../services/models';
+
+@Component({
+  selector: 'app-view-screen',
+  templateUrl: './view-screen.component.html',
+  styleUrls: ['./view-screen.component.css']
+})
+export class ViewScreenComponent {
+  screens$ = this.adminService.getScreens();
+
+  constructor(private adminService: AdminDataService) {}
+}

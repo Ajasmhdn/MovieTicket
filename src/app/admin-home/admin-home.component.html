@@ -1,0 +1,9 @@
+<div class="admin-layout">
+  <app-navbar (entityChange)="onEntityChange($event)"></app-navbar>
+  <div class="admin-body">
+    <app-sidebar [entity]="selectedEntity"></app-sidebar>
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

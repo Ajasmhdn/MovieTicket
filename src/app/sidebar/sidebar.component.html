@@ -1,0 +1,9 @@
+<div class="sidebar">
+  <ul>
+    <li><a [routerLink]="['/admin', entity.toLowerCase(), 'add']">➕ Add {{entity}}</a></li>
+    <li><a [routerLink]="['/admin', entity.toLowerCase(), 'view']">👁 View {{entity}}</a></li>
+    <li><a [routerLink]="['/admin', entity.toLowerCase(), 'update', mockId]">✏ Update {{entity}}</a></li>
+    <li><a [routerLink]="['/admin', entity.toLowerCase(), 'delete', mockId]">❌ Delete {{entity}}</a></li>
+  </ul>
+</div>
+Replace mockId with actual navigation logic in a real app.

@@ -1,0 +1,25 @@
+Here are the contents for the file: /movie-booking-admin/src/app/showtime/add-showtime/add-showtime.component.ts
+
+import { Component } from '@angular/core';
+import { FormBuilder, Validators } from '@angular/forms';
+import { AdminDataService } from '../../services/admin-data.service';
+
+@Component({
+  selector: 'app-add-showtime',
+  templateUrl: './add-showtime.component.html'
+})
+export class AddShowtimeComponent {
+  showtimeForm = this.fb.group({
+    time: ['', Validators.required],
+    // Add other fields as necessary
+  });
+
+  constructor(private fb: FormBuilder, private adminService: AdminDataService) {}
+
+  onSubmit() {
+    if (this.showtimeForm.valid) {
+      this.adminService.addShowtime(this.showtimeForm.value);
+      this.showtimeForm.reset();
+    }
+  }
+}

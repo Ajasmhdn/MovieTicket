@@ -1,0 +1,20 @@
+<form (ngSubmit)="onSubmit()" [formGroup]="movieForm">
+  <div>
+    <label for="title">Title:</label>
+    <input id="title" formControlName="title" required>
+    <div *ngIf="movieForm.get('title').invalid && (movieForm.get('title').dirty || movieForm.get('title').touched)">
+      <small *ngIf="movieForm.get('title').errors.required">Title is required.</small>
+    </div>
+  </div>
+
+  <div>
+    <label for="description">Description:</label>
+    <textarea id="description" formControlName="description" required></textarea>
+    <div *ngIf="movieForm.get('description').invalid && (movieForm.get('description').dirty || movieForm.get('description').touched)">
+      <small *ngIf="movieForm.get('description').errors.required">Description is required.</small>
+      <small *ngIf="movieForm.get('description').errors.minlength">Description must be at least 10 characters long.</small>
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="movieForm.invalid">Add Movie</button>
+</form>
